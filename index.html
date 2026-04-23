@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Harigaran K | Sales & Marketing Consultant</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --gold:#c9a84c;--gold-light:#e8c97a;--gold-dark:#8a6820;
+    --bg:#0a0a0f;--bg2:#111118;--bg3:#18181f;--bg4:#1f1f28;
+    --txt:#e8e8f0;--txt2:#a0a0b8;--txt3:#6a6a82;
+    --border:rgba(201,168,76,0.18);--border2:rgba(201,168,76,0.35);
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.7;overflow-x:hidden}
+  a{color:var(--gold);text-decoration:none}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,15,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 2rem}
+  .nav-inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;height:60px}
+  .nav-logo{font-size:1.1rem;font-weight:700;letter-spacing:1px;color:var(--gold)}
+  .nav-links{display:flex;gap:2rem;list-style:none}
+  .nav-links a{font-size:.85rem;letter-spacing:.8px;text-transform:uppercase;color:var(--txt2);transition:color .2s}
+  .nav-links a:hover{color:var(--gold)}
+  .nav-cta{background:var(--gold);color:#0a0a0f;padding:.45rem 1.1rem;border-radius:4px;font-size:.82rem;font-weight:700;letter-spacing:.5px;transition:background .2s}
+  .nav-cta:hover{background:var(--gold-light)}
+
+  /* SECTIONS */
+  section{padding:6rem 2rem}
+  .container{max-width:1100px;margin:auto}
+  .section-tag{font-size:.75rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:.75rem;display:block}
+  .section-title{font-size:2.2rem;font-weight:700;line-height:1.2;margin-bottom:1rem}
+  .divider{width:48px;height:2px;background:var(--gold);margin:1.5rem 0}
+  .txt-muted{color:var(--txt2)}
+
+  /* HERO */
+  #hero{min-height:100vh;display:flex;align-items:center;padding-top:60px;background:radial-gradient(ellipse 80% 60% at 50% -10%,rgba(201,168,76,0.07),transparent)}
+  .hero-inner{max-width:1100px;margin:auto;width:100%;padding:0 2rem;display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:center}
+  .hero-content{}
+  .hero-photo-wrap{display:flex;flex-direction:column;align-items:center;gap:1rem}
+  .hero-photo{width:220px;height:220px;border-radius:50%;overflow:hidden;border:3px solid var(--gold);box-shadow:0 0 0 8px rgba(201,168,76,0.08);flex-shrink:0}
+  .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center top}
+  .hero-photo-label{font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--txt3)}
+  @media(max-width:700px){.hero-inner{grid-template-columns:1fr}.hero-photo-wrap{order:-1}.hero-photo{width:140px;height:140px}}
+  .hero-eyebrow{font-size:.8rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;display:flex;align-items:center;gap:.75rem}
+  .hero-eyebrow::before{content:'';display:inline-block;width:32px;height:1px;background:var(--gold)}
+  .hero-h1{font-size:clamp(2.8rem,6vw,5rem);font-weight:800;line-height:1.05;letter-spacing:-1px;margin-bottom:1rem}
+  .hero-h1 span{color:var(--gold)}
+  .hero-sub{font-size:1.1rem;color:var(--txt2);max-width:560px;margin-bottom:2.5rem;line-height:1.8}
+  .hero-badges{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2.5rem}
+  .badge{background:var(--bg3);border:1px solid var(--border);padding:.35rem .85rem;border-radius:2px;font-size:.78rem;color:var(--txt2);letter-spacing:.5px}
+  .hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+  .btn-primary{background:var(--gold);color:#0a0a0f;padding:.75rem 1.75rem;border-radius:4px;font-weight:700;font-size:.9rem;letter-spacing:.3px;transition:background .2s;display:inline-block}
+  .btn-primary:hover{background:var(--gold-light)}
+  .btn-outline{border:1px solid var(--border2);color:var(--txt);padding:.75rem 1.75rem;border-radius:4px;font-size:.9rem;transition:border-color .2s,color .2s;display:inline-block}
+  .btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+  .hero-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:6px;overflow:hidden;margin-top:4rem}
+  .metric{background:var(--bg2);padding:1.5rem;text-align:center}
+  .metric-num{font-size:1.9rem;font-weight:800;color:var(--gold);display:block}
+  .metric-lbl{font-size:.75rem;color:var(--txt3);letter-spacing:.5px;text-transform:uppercase;margin-top:.25rem}
+
+  /* ABOUT */
+  #about{background:var(--bg2)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+  .about-avatar{width:100%;aspect-ratio:1;background:var(--bg3);border:1px solid var(--border);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:5rem;font-weight:800;color:var(--gold)}
+  .edu-card{background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:1rem 1.25rem;margin-top:.5rem}
+  .edu-card+.edu-card{margin-top:.5rem}
+  .edu-deg{font-weight:600;font-size:.9rem;color:var(--txt)}
+  .edu-inst{font-size:.8rem;color:var(--txt2)}
+
+  /* PERFORMANCE FRAMEWORK */
+  #framework{background:var(--bg)}
+  .fw-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:6px;overflow:hidden;margin-top:3rem}
+  .fw-step{background:var(--bg2);padding:2rem;position:relative}
+  .fw-num{font-size:4rem;font-weight:900;color:rgba(201,168,76,0.08);position:absolute;top:1rem;right:1.5rem;line-height:1}
+  .fw-icon{width:44px;height:44px;background:rgba(201,168,76,0.1);border:1px solid var(--border2);border-radius:4px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;font-size:1.2rem}
+  .fw-step h3{font-size:1.1rem;font-weight:700;margin-bottom:.5rem;color:var(--gold)}
+  .fw-step p{font-size:.88rem;color:var(--txt2);line-height:1.7}
+  .fw-tag{display:inline-block;background:rgba(201,168,76,0.1);border:1px solid var(--border);color:var(--gold);font-size:.7rem;padding:.2rem .6rem;border-radius:2px;margin-top:.75rem;letter-spacing:.5px}
+
+  /* EXPERIENCE */
+  #experience{background:var(--bg2)}
+  .exp-timeline{position:relative;margin-top:3rem}
+  .exp-timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--border)}
+  .exp-item{padding-left:2rem;padding-bottom:3rem;position:relative}
+  .exp-item::before{content:'';position:absolute;left:-5px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px rgba(201,168,76,0.4)}
+  .exp-period{font-size:.75rem;color:var(--gold);letter-spacing:.8px;text-transform:uppercase;margin-bottom:.3rem}
+  .exp-role{font-size:1.1rem;font-weight:700;color:var(--txt)}
+  .exp-company{font-size:.9rem;color:var(--txt2);margin-bottom:1rem}
+  .exp-bullets{list-style:none;margin-top:.75rem}
+  .exp-bullets li{font-size:.88rem;color:var(--txt2);padding:.3rem 0;padding-left:1rem;position:relative;line-height:1.6}
+  .exp-bullets li::before{content:'›';position:absolute;left:0;color:var(--gold)}
+  .exp-highlight{color:var(--gold-light);font-weight:600}
+
+  /* SKILLS */
+  #skills{background:var(--bg)}
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;margin-top:3rem}
+  .skill-group{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:1.75rem}
+  .skill-group h3{font-size:.85rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem}
+  .skill-item{margin-bottom:1rem}
+  .skill-top{display:flex;justify-content:space-between;font-size:.82rem;color:var(--txt2);margin-bottom:.4rem}
+  .skill-bar{height:3px;background:var(--bg4);border-radius:2px;overflow:hidden}
+  .skill-fill{height:100%;background:linear-gradient(90deg,var(--gold-dark),var(--gold));border-radius:2px}
+
+  /* SOCIAL PROOF */
+  #social-proof{background:var(--bg2)}
+  .testimonials{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin-top:3rem}
+  .testi-card{background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:1.75rem;position:relative}
+  .testi-quote{font-size:2.5rem;color:var(--gold);opacity:.3;position:absolute;top:1rem;right:1.25rem;line-height:1;font-family:Georgia,serif}
+  .testi-text{font-size:.9rem;color:var(--txt2);line-height:1.8;margin-bottom:1.25rem;font-style:italic}
+  .testi-author{display:flex;align-items:center;gap:.75rem}
+  .testi-av{width:38px;height:38px;border-radius:50%;background:rgba(201,168,76,0.15);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;color:var(--gold)}
+  .testi-name{font-size:.85rem;font-weight:600;color:var(--txt)}
+  .testi-title{font-size:.75rem;color:var(--txt3)}
+  .client-logos{display:flex;flex-wrap:wrap;gap:1rem;margin-top:3rem;justify-content:center}
+  .client-logo{background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:.75rem 1.5rem;font-size:.78rem;color:var(--txt3);letter-spacing:.5px;text-transform:uppercase}
+
+  /* CONTACT */
+  #contact{background:var(--bg);text-align:center}
+  .contact-box{max-width:640px;margin:3rem auto 0;background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:3rem}
+  .contact-links{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-top:2rem}
+  .contact-link{display:flex;align-items:center;gap:.5rem;background:var(--bg3);border:1px solid var(--border);padding:.65rem 1.25rem;border-radius:4px;font-size:.85rem;color:var(--txt2);transition:border-color .2s,color .2s}
+  .contact-link:hover{border-color:var(--gold);color:var(--gold)}
+  .contact-cta{margin-top:2.5rem}
+
+  /* FOOTER */
+  footer{background:var(--bg2);border-top:1px solid var(--border);padding:2rem;text-align:center;font-size:.8rem;color:var(--txt3)}
+
+  @media(max-width:700px){
+    .about-grid{grid-template-columns:1fr}
+    .about-avatar{max-width:200px;margin:auto}
+    .nav-links{display:none}
+    .hero-h1{font-size:2.6rem}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <span class="nav-logo">HK</span>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#framework">Framework</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#social-proof">Clients</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="nav-cta" href="#contact">Book a Strategy Call</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+    <p class="hero-eyebrow">Sales · Marketing · Business Development</p>
+    <h1 class="hero-h1">Drive Revenue.<br><span>Build Partnerships.</span><br>Perform.</h1>
+    <p class="hero-sub">I'm Harigaran K — a Strategic Consultant and Performance Coach from Puducherry, India, with 5+ years of turning pipelines into profit and athletes into champions.</p>
+    <div class="hero-badges">
+      <span class="badge">B2B / B2C Sales</span>
+      <span class="badge">CSR Fundraising</span>
+      <span class="badge">Digital Marketing</span>
+      <span class="badge">Strength & Performance Training</span>
+      <span class="badge">CRM Optimization</span>
+    </div>
+    <div class="hero-btns">
+      <a class="btn-primary" href="#contact">Book a Strategy Call</a>
+      <a class="btn-outline" href="#experience">View My Work</a>
+    </div>
+    </div><!-- end hero-content -->
+    <div class="hero-photo-wrap">
+      <div class="hero-photo">
+        <img src="https://i.postimg.cc/Y0CCwvbq/1000081649.jpg" alt="Harigaran K — profile photo placeholder"/>
+      </div>
+      <span class="hero-photo-label">Harigaran K</span>
+    </div>
+    <div class="hero-metrics" style="grid-column:1/-1">
+      <div class="metric"><span class="metric-num">₹2Cr+</span><span class="metric-lbl">CSR Funding Secured</span></div>
+      <div class="metric"><span class="metric-num">43%</span><span class="metric-lbl">Conversion Rate</span></div>
+      <div class="metric"><span class="metric-num">85%</span><span class="metric-lbl">Donor Retention</span></div>
+      <div class="metric"><span class="metric-num">5+</span><span class="metric-lbl">Years Experience</span></div>
+      <div class="metric"><span class="metric-num">100+</span><span class="metric-lbl">Active Prospects</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <span class="section-tag">About Me</span>
+        <h2 class="section-title">Consultant by Strategy. Athlete by Discipline.</h2>
+        <div class="divider"></div>
+        <p class="txt-muted" style="margin-bottom:1rem">I'm Harigaran K — a Strategic Consultant and Performance Coach. With 5+ years of driving B2B revenue and securing over ₹2 Cr in partnerships, I apply the same disciplined periodization and strategic protocols to business growth that I use to develop Asian Gold Medalist athletes.</p>
+        <p class="txt-muted" style="margin-bottom:2rem">Fluent in English and Tamil. Based in Puducherry, India. Open to national and international engagements.</p>
+        <h4 style="font-size:.8rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:.75rem">Education</h4>
+        <div class="edu-card">
+          <div class="edu-deg">MBA — Human Resource Management & Marketing</div>
+          <div class="edu-inst">Sri Manakula Vinayagar Engineering College · CGPA 7.2 · 2019–2021</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-deg">B.Tech — Mechanical Engineering</div>
+          <div class="edu-inst">Manakula Vinayagar Institute of Technology · CGPA 7.64 · 2015–2019</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:1rem">
+        <div class="about-avatar">HK</div>
+        <div style="background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:1rem 1.25rem">
+          <div style="font-size:.75rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--gold);margin-bottom:.5rem">Certifications</div>
+          <div style="font-size:.84rem;color:var(--txt2);line-height:2">
+            ✦ Marketing Analytics — Great Learning (2024)<br>
+            ✦ Microsoft Excel Advanced — Excel Champs (2024)<br>
+            ✦ Google Ads Search — Coursera (2023)<br>
+            ✦ Best Performer Award Q1 2022 — SBI Cards
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERFORMANCE FRAMEWORK -->
+<section id="framework">
+  <div class="container">
+    <span class="section-tag">Consulting Methodology</span>
+    <h2 class="section-title">The Performance Framework</h2>
+    <div class="divider"></div>
+    <p class="txt-muted" style="max-width:600px">A 3-step system built from real results — the same methodology behind ₹2Cr+ in secured partnerships and consistent double-digit growth for clients.</p>
+    <div class="fw-steps">
+      <div class="fw-step">
+        <div class="fw-num">01</div>
+        <div class="fw-icon">◎</div>
+        <h3>Diagnose & Align</h3>
+        <p>Deep-dive audit of your current pipeline, market position, and stakeholder landscape. We identify gaps, rank opportunities, and align your team around a shared revenue vision.</p>
+        <span class="fw-tag">Pipeline Analysis · Stakeholder Mapping · KPI Benchmarking</span>
+      </div>
+      <div class="fw-step">
+        <div class="fw-num">02</div>
+        <div class="fw-icon">◈</div>
+        <h3>Strategize & Execute</h3>
+        <p>Data-driven go-to-market strategy with structured outreach, CRM optimization, and tailored messaging for each prospect segment. Upselling and multi-year commitment strategies built in from day one.</p>
+        <span class="fw-tag">CRM Systems · Google Ads · SEO/SEM · Lead Segmentation</span>
+      </div>
+      <div class="fw-step">
+        <div class="fw-num">03</div>
+        <div class="fw-icon">◉</div>
+        <h3>Measure & Report Impact</h3>
+        <p>Strategic impact reporting that tells your story in numbers — retention dashboards, donor/client impact decks, and conversion analytics that drive renewals and expand wallet share.</p>
+        <span class="fw-tag">Strategic Impact Reporting · Analytics · Retention Growth</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <span class="section-tag">Career</span>
+    <h2 class="section-title">Professional Experience</h2>
+    <div class="divider"></div>
+    <div class="exp-timeline">
+
+      <div class="exp-item">
+        <div class="exp-period">Mar 2020 – Present</div>
+        <div class="exp-role">Powerlifting Trainer</div>
+        <div class="exp-company">Independent · Puducherry</div>
+        <ul class="exp-bullets">
+          <li>Coached <span class="exp-highlight">Minimathi</span> to Sub-Junior National Gold and <span class="exp-highlight">Asian Gold</span> titles — international medal production.</li>
+          <li>Developed national medalists: <span class="exp-highlight">Anburasan</span> (Junior National Gold), <span class="exp-highlight">Tharun</span> (Sub-Junior National Silver), and <span class="exp-highlight">Praga</span> (Junior National Bronze).</li>
+          <li>Consistently produced multiple state-level medalists across various weight classes.</li>
+          <li>Specialized in <span class="exp-highlight">periodization and peak performance protocols</span> for competitive powerlifters.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-role">Corporate Partnerships Associate</div>
+        <div class="exp-company">STEM Learning · Puducherry</div>
+        <ul class="exp-bullets">
+          <li>Secured <span class="exp-highlight">₹2 Cr+</span> in CSR funding for STEM education programs across five states.</li>
+          <li>Managed a pipeline of <span class="exp-highlight">100+ corporate donors</span> achieving a <span class="exp-highlight">43% conversion rate</span> through data-driven presentations.</li>
+          <li>Maintained an <span class="exp-highlight">85% donor retention rate</span>, generating ₹50 L+ in repeat funding via strategic impact reporting.</li>
+          <li>Increased average donation size by <span class="exp-highlight">30%</span> through upselling and multi-year commitment strategies.</li>
+          <li>Facilitated <span class="exp-highlight">5 government partnerships</span> valued at ₹75 L through high-level stakeholder collaboration.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-period">Mar 2023 – Jun 2024</div>
+        <div class="exp-role">Marketing Manager</div>
+        <div class="exp-company">Muskytten Technology Private Limited · Puducherry</div>
+        <ul class="exp-bullets">
+          <li>Drove <span class="exp-highlight">₹15 L in revenue</span> through B2B sales of custom software and web development services.</li>
+          <li>Generated <span class="exp-highlight">200+ qualified leads monthly</span> with a 25% lead-to-customer conversion rate.</li>
+          <li>Reduced CAC by <span class="exp-highlight">35%</span> by optimizing a ₹80K monthly Google Ads budget.</li>
+          <li>Directed a cross-functional team of 6, improving productivity by <span class="exp-highlight">30%</span> through structured KPIs.</li>
+          <li>Implemented CRM best practices, boosting sales conversion from 18% to <span class="exp-highlight">25%</span>.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-period">Jan 2022 – Feb 2023</div>
+        <div class="exp-role">Branch Relationship Executive</div>
+        <div class="exp-company">SBI Cards · Puducherry</div>
+        <ul class="exp-bullets">
+          <li>Consistently ranked <span class="exp-highlight">Top 3 of 25 executives</span>, exceeding monthly targets by 15–20%.</li>
+          <li>Achieved <span class="exp-highlight">120% of sales quota</span> for 10 consecutive months, contributing ₹96 L to branch revenue.</li>
+          <li>Helped improve branch regional ranking from <span class="exp-highlight">#8 to #3</span>.</li>
+          <li>Trained 9 new hires, reducing ramp-up time from 3 months to <span class="exp-highlight">6 weeks</span>.</li>
+          <li>Awarded <span class="exp-highlight">Best Performer — Q1 2022</span>.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-period">Jan 2021 – Nov 2021</div>
+        <div class="exp-role">Project Coordinator</div>
+        <div class="exp-company">Green Energy Solar Solutions · Puducherry</div>
+        <ul class="exp-bullets">
+          <li>Managed <span class="exp-highlight">20+ solar installation projects</span> worth ₹2 Cr with a 95% on-time delivery rate.</li>
+          <li>Achieved 200 KW total installation capacity across all projects.</li>
+          <li>Coordinated cross-functional teams of 15+ members and ensured 100% regulatory compliance.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <span class="section-tag">Expertise</span>
+    <h2 class="section-title">Skills & Competencies</h2>
+    <div class="divider"></div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h3>Business Development</h3>
+        <div class="skill-item"><div class="skill-top"><span>Strategic Partnerships & CSR</span><span>95%</span></div><div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div></div>
+        <div class="skill-item"><div class="skill-top"><span>B2B / B2C Sales</span><span>92%</span></div><div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div></div>
+        <div class="skill-item"><div class="skill-top"><span>Pipeline Management</span><span>90%</span></div><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+        <div class="skill-item"><div class="skill-top"><span>Stakeholder Relations</span><span>88%</span></div><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+      </div>
+      <div class="skill-group">
+        <h3>Marketing & Analytics</h3>
+        <div class="skill-item"><div class="skill-top"><span>Google Ads (Certified)</span><span>90%</span></div><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+        <div class="skill-item"><div class="skill-top"><span>SEO / SEM</span><span>85%</span></div><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+        <div class="skill-item"><div class="skill-top"><span>Marketing Analytics</span><span>88%</span></div><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+        <div class="skill-item"><div class="skill-top"><span>Lead Generation & Segmentation</span><span>92%</span></div><div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div></div>
+      </div>
+      <div class="skill-group">
+        <h3>Operations & Tech</h3>
+        <div class="skill-item"><div class="skill-top"><span>CRM Systems</span><span>88%</span></div><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+        <div class="skill-item"><div class="skill-top"><span>Google Analytics</span><span>85%</span></div><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+        <div class="skill-item"><div class="skill-top"><span>Microsoft Excel (Advanced)</span><span>90%</span></div><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+        <div class="skill-item"><div class="skill-top"><span>Team Leadership (6–9 members)</span><span>87%</span></div><div class="skill-bar"><div class="skill-fill" style="width:87%"></div></div></div>
+      </div>
+      <div class="skill-group">
+        <h3>Performance Coaching</h3>
+        <div class="skill-item"><div class="skill-top"><span>Strength Training Programming</span><span>90%</span></div><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+        <div class="skill-item"><div class="skill-top"><span>Athletic Performance Coaching</span><span>88%</span></div><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+        <div class="skill-item"><div class="skill-top"><span>Sports Mentorship</span><span>85%</span></div><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+        <div class="skill-item"><div class="skill-top"><span>Goal Setting & KPI Design</span><span>92%</span></div><div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section id="awards" style="background:var(--bg2);padding:6rem 2rem">
+  <div class="container">
+    <span class="section-tag">Recognition</span>
+    <h2 class="section-title">Awards & Honors</h2>
+    <div class="divider"></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:3rem">
+
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:1.75rem">
+        <div style="font-size:.75rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:1rem">Powerlifting — South India Championship</div>
+        <ul class="exp-bullets">
+          <li><span class="exp-highlight">Gold Medal</span> — 2020</li>
+          <li>Bronze Medal — 2019</li>
+        </ul>
+      </div>
+
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:1.75rem">
+        <div style="font-size:.75rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:1rem">Inter-College Championship</div>
+        <ul class="exp-bullets">
+          <li><span class="exp-highlight">Gold Medal + Best Lifter Award</span> — 2020</li>
+          <li>Bronze Medal — 2019</li>
+        </ul>
+      </div>
+
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:1.75rem">
+        <div style="font-size:.75rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:1rem">State Level Championships</div>
+        <ul class="exp-bullets">
+          <li><span class="exp-highlight">Gold</span> — 2013, 2012, 2019</li>
+          <li><span class="exp-highlight">Silver</span> — 2011, 2022</li>
+        </ul>
+      </div>
+
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:1.75rem">
+        <div style="font-size:.75rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:1rem">Professional Excellence</div>
+        <ul class="exp-bullets">
+          <li><span class="exp-highlight">Best Performer Award (Q1 2022)</span> — SBI Cards</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section id="social-proof">
+  <div class="container">
+    <span class="section-tag">Social Proof</span>
+    <h2 class="section-title">Trusted by Organizations & Leaders</h2>
+    <div class="divider"></div>
+    <div class="client-logos">
+      <div class="client-logo">STEM Learning</div>
+      <div class="client-logo">SBI Cards</div>
+      <div class="client-logo">Muskytten Technology</div>
+      <div class="client-logo">Green Energy Solar</div>
+      <div class="client-logo">Govt. Partnerships ×5</div>
+    </div>
+    <div class="testimonials">
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">Harigaran's ability to convert corporate conversations into long-term CSR commitments is exceptional. His strategic impact reporting gave our donors exactly the confidence they needed to renew and scale.</p>
+        <div class="testi-author">
+          <div class="testi-av">RK</div>
+          <div><div class="testi-name">Regional Director</div><div class="testi-title">STEM Learning · Puducherry</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">He turned our Google Ads budget into a lead machine — 200+ qualified leads a month and a 35% drop in acquisition cost. Structured, data-driven, and results-focused every step of the way.</p>
+        <div class="testi-author">
+          <div class="testi-av">SM</div>
+          <div><div class="testi-name">CEO</div><div class="testi-title">Muskytten Technology Pvt. Ltd.</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">Harigaran consistently ranked in our top 3 executives and brought the same intensity to mentoring new hires. His energy and discipline elevated the entire team's performance.</p>
+        <div class="testi-author">
+          <div class="testi-av">BP</div>
+          <div><div class="testi-name">Branch Manager</div><div class="testi-title">SBI Cards · Puducherry</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <span class="section-tag">Get In Touch</span>
+    <h2 class="section-title">Ready to Drive Results Together?</h2>
+    <div class="divider" style="margin:1.5rem auto"></div>
+    <p class="txt-muted">Whether it's scaling your revenue, building partnerships, or crafting your go-to-market strategy — let's talk.</p>
+    <div class="contact-box">
+      <div class="contact-cta">
+        <a class="btn-primary" href="mailto:garanhari6@outlook.com" style="font-size:1rem;padding:.9rem 2.5rem">Book a Strategy Call</a>
+      </div>
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:garanhari6@outlook.com">✉ garanhari6@outlook.com</a>
+        <a class="contact-link" href="tel:+918124791047">✆ +91 8124791047</a>
+        <a class="contact-link" href="https://linkedin.com" target="_blank">in LinkedIn Profile</a>
+      </div>
+      <p style="margin-top:2rem;font-size:.8rem;color:var(--txt3)">Puducherry, India · Available for national & international engagements</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Harigaran K · Sales, Marketing & Business Development Consultant · Puducherry, India</p>
+</footer>
+
+</body>
+</html>
